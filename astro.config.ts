@@ -13,7 +13,7 @@ import { SITE } from "./src/config";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://guthhenson.github.io",
+  site: SITE.website,
   trailingSlash: "always",
   integrations: [
     sitemap({
@@ -54,6 +54,16 @@ export default defineConfig({
       PUBLIC_GOOGLE_SITE_VERIFICATION: envField.string({
         access: "public",
         context: "client",
+        optional: true,
+      }),
+      REMARK42_HOST: envField.string({
+        access: "public",
+        context: "server",
+        optional: true,
+      }),
+      REMARK42_SITE_ID: envField.string({
+        access: "public",
+        context: "server",
         optional: true,
       }),
     },

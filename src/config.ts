@@ -1,10 +1,10 @@
 export const SITE = {
-  website: "https://guthhenson.github.io/", // replace this with your deployed domain
+  website: "https://blog.022518.xyz/",
   author: "Guth Henson",
   profile: "https://github.com/guthhenson/",
   desc: "This is where I started logging",
   title: "RogerMore肉夹馍",
-  ogImage: "/public/astropaper-og.jpg",
+  ogImage: "/astropaper-og.jpg",
   lightAndDarkMode: true,
   postPerIndex: 4,
   postPerPage: 4,
@@ -14,7 +14,7 @@ export const SITE = {
   editPost: {
     enabled: true,
     text: "Edit page",
-    url: "https://github.com/guthhenson/guthhenson.github.io/edit/main/",
+    url: "https://github.com/hughsonnet/hughsonnet.github.io/edit/main/",
   },
   dynamicOgImage: true,
   dir: "ltr", // "rtl" | "auto"

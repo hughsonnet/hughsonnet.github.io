@@ -75,6 +75,8 @@ All blog posts are stored in `src/data/blog` directory.
 
 ## 📖 Documentation
 
+- [Comments and Remark42 operations](deploy/remark42/README.md)
+
 Documentation can be read in two formats\_ _markdown_ & _blog post_.
 
 - Configuration - [markdown](src/data/blog/how-to-configure-astropaper-theme.md) | [blog post](https://astro-paper.pages.dev/posts/how-to-configure-astropaper-theme/)
