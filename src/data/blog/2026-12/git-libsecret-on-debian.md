@@ -1,7 +1,7 @@
 ---
 title: '在 Debian 13 上使用 libsecret 管理 GitHub 凭据'
 description: '通过 Git Credential Helper、GNOME Keyring 和 Fine-grained PAT 实现安全、轻量且具有仓库级权限控制的 GitHub 认证。'
-pubDate: 2026-12-11
+pubDatetime: 2026-12-11T11:00:00Z
 tags: ['Linux', 'Debian', 'Git', 'GitHub', 'Security']
 ---
 
