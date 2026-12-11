@@ -1,0 +1,19 @@
+# Install as /etc/conf.d/remark42, owned by root and mode 0600.
+# The installer appends SECRET and ADMIN_PASSWD.
+export REMARK_URL='https://comments.022518.xyz'
+export SITE='hughsonnet'
+export REMARK_ADDRESS='127.0.0.1'
+export REMARK_PORT='18042'
+# The Cloudflare Tunnel connector reaches this origin on IPv4 loopback.
+export TRUSTED_PROXY='127.0.0.1/32'
+export ALLOWED_HOSTS="'self',https://blog.022518.xyz"
+
+export STORE_BOLT_PATH='/var/lib/remark42/db'
+export BACKUP_PATH='/var/lib/remark42/backup'
+export MAX_BACKUP_FILES='14'
+export AVATAR_FS_PATH='/var/lib/remark42/avatars'
+export IMAGE_FS_PATH='/var/lib/remark42/pictures'
+export IMAGE_FS_STAGING='/var/lib/remark42/pictures.staging'
+
+export AUTH_ANON='true'
+export PREMODERATION='all'

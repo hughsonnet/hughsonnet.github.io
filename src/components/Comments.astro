@@ -1,0 +1,145 @@
+---
+import { REMARK42_HOST, REMARK42_SITE_ID } from "astro:env/server";
+import { SITE } from "@/config";
+
+interface Props {
+  url: string;
+}
+
+const { url } = Astro.props;
+const host = REMARK42_HOST?.trim().replace(/\/+$/, "");
+const siteId = REMARK42_SITE_ID?.trim();
+---
+
+{
+  host && siteId && (
+    <section
+      class="mt-8"
+      aria-labelledby="comments-heading"
+      data-pagefind-ignore
+    >
+      <h2 id="comments-heading" class="mb-4 text-lg font-semibold">
+        Comments
+      </h2>
+      <post-comments
+        class="block"
+        data-host={host}
+        data-site-id={siteId}
+        data-url={url}
+        data-locale={SITE.lang || "en"}
+      >
+        <p role="status" class="mb-4 text-sm" hidden>
+          Comments are temporarily unavailable.
+        </p>
+        <div data-remark42-widget />
+      </post-comments>
+      <noscript>Enable JavaScript to read and write comments.</noscript>
+    </section>
+  )
+}
+
+<script>
+  type Theme = "light" | "dark";
+
+  interface RemarkConfig {
+    host: string;
+    site_id: string;
+  }
+
+  interface RemarkInstance {
+    changeTheme(theme: Theme): void;
+    destroy(): void;
+  }
+
+  interface RemarkAPI {
+    createInstance(
+      config: RemarkConfig & {
+        node: HTMLElement;
+        url: string;
+        locale: string;
+        theme: Theme;
+      }
+    ): RemarkInstance;
+  }
+
+  const remarkWindow = window as Window & {
+    remark_config?: RemarkConfig;
+    REMARK42?: RemarkAPI;
+  };
+  let widgetModule: Promise<RemarkAPI> | undefined;
+
+  function loadWidget(config: RemarkConfig) {
+    widgetModule ??= new Promise<RemarkAPI>((resolve, reject) => {
+      remarkWindow.remark_config = config;
+      const script = document.createElement("script");
+      script.type = "module";
+      script.src = `${config.host}/web/embed.mjs`;
+      script.onload = () => {
+        if (remarkWindow.REMARK42) resolve(remarkWindow.REMARK42);
+        else reject(new Error("Remark42 did not initialise"));
+      };
+      script.onerror = () => reject(new Error("Remark42 failed to load"));
+      document.head.append(script);
+    }).catch(error => {
+      widgetModule = undefined;
+      throw error;
+    });
+    return widgetModule;
+  }
+
+  const getTheme = (): Theme =>
+    document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+
+  class PostComments extends HTMLElement {
+    private widget?: RemarkInstance;
+    private visibility = new IntersectionObserver(
+      entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        this.visibility.disconnect();
+        void this.mountWidget();
+      },
+      { rootMargin: "200px" }
+    );
+    private theme = new MutationObserver(() => {
+      this.widget?.changeTheme(getTheme());
+    });
+
+    connectedCallback() {
+      this.visibility.observe(this);
+    }
+
+    disconnectedCallback() {
+      this.visibility.disconnect();
+      this.theme.disconnect();
+      this.widget?.destroy();
+      this.widget = undefined;
+    }
+
+    private async mountWidget() {
+      const { host, siteId, url, locale } = this.dataset;
+      const node = this.querySelector<HTMLElement>("[data-remark42-widget]");
+      if (!host || !siteId || !url || !locale || !node) return;
+
+      const config = { host, site_id: siteId };
+      try {
+        const api = await loadWidget(config);
+        if (!this.isConnected) return;
+        this.widget = api.createInstance({
+          ...config,
+          node,
+          url,
+          locale,
+          theme: getTheme(),
+        });
+        this.theme.observe(document.documentElement, {
+          attributeFilter: ["data-theme"],
+        });
+      } catch {
+        const status = this.querySelector<HTMLElement>('[role="status"]');
+        if (status) status.hidden = false;
+      }
+    }
+  }
+
+  customElements.define("post-comments", PostComments);
+</script>

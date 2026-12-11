@@ -1,0 +1,35 @@
+#!/sbin/openrc-run
+
+description="Remark42 comment service"
+supervisor="supervise-daemon"
+command="/usr/local/bin/remark42"
+command_args="server"
+command_user="remark42:remark42"
+directory="/var/lib/remark42"
+umask="0077"
+no_new_privs="yes"
+respawn_delay=5
+respawn_max=5
+respawn_period=60
+output_logger="logger -t remark42"
+error_logger="logger -t remark42"
+
+depend() {
+    need localmount
+    use net logger
+}
+
+start_pre() {
+    if [ -z "${SECRET:-}" ] || [ -z "${ADMIN_PASSWD:-}" ] || [ -z "${SITE:-}" ]; then
+        eerror "Set SECRET, ADMIN_PASSWD and SITE in /etc/conf.d/remark42"
+        return 1
+    fi
+    case "${REMARK_URL:-}" in
+        https://?*) ;;
+        *) eerror "Set REMARK_URL to the public HTTPS URL"; return 1 ;;
+    esac
+    if [ "${REMARK_ADDRESS:-}" != '127.0.0.1' ]; then
+        eerror "Set REMARK_ADDRESS to 127.0.0.1 for the Cloudflare Tunnel origin"
+        return 1
+    fi
+}
