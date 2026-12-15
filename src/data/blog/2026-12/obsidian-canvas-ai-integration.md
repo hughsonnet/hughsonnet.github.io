@@ -41,6 +41,31 @@ Canvas 支持四类基础节点：
 
 Markdown 适合长期保存知识，Canvas 适合组织知识及探索关系。二者不是替代关系：同一篇 Markdown 笔记可以被多个画布引用，无须复制正文。
 
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 238" width="100%" role="img" aria-label="多个 Canvas 共享 Markdown 笔记" style="display:block;max-width:640px;height:auto;margin:1.5rem auto;font-family:inherit">
+  <rect x="10" y="8" width="320" height="102" rx="8" fill="#8b5cf6" fill-opacity=".08" stroke="#8b5cf6" stroke-opacity=".8"/>
+  <text x="24" y="28" font-size="12" fill="currentColor" font-weight="600">Canvas · 组织与思考层</text>
+  <g fill="#8b5cf6" fill-opacity=".13" stroke="#8b5cf6">
+    <rect x="26" y="46" width="78" height="42" rx="4"/>
+    <rect x="131" y="46" width="78" height="42" rx="4"/>
+    <rect x="236" y="46" width="78" height="42" rx="4"/>
+  </g>
+  <g font-size="11" fill="currentColor" text-anchor="middle">
+    <text x="65" y="71">项目画布</text><text x="170" y="71">研究画布</text><text x="275" y="71">设计画布</text>
+  </g>
+  <g stroke="currentColor" stroke-opacity=".48" stroke-width="1.2" fill="none">
+    <path d="M65 88 V123 H57.5 V185 M65 123 H132.5 V185 M170 88 V136 H132.5 V185 M170 136 H207.5 V185 M275 88 V123 H207.5 V185 M275 123 H282.5 V185"/>
+  </g>
+  <rect x="10" y="151" width="320" height="77" rx="8" fill="currentColor" fill-opacity=".04" stroke="currentColor" stroke-opacity=".35"/>
+  <rect x="19" y="157" width="164" height="20" rx="3" fill="none"/>
+  <text x="24" y="172" font-size="12" fill="currentColor" font-weight="600">Markdown · 知识存储层</text>
+  <g fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".35">
+    <rect x="23" y="185" width="69" height="29" rx="3"/><rect x="98" y="185" width="69" height="29" rx="3"/><rect x="173" y="185" width="69" height="29" rx="3"/><rect x="248" y="185" width="69" height="29" rx="3"/>
+  </g>
+  <g font-size="9.5" fill="currentColor" text-anchor="middle">
+    <text x="57.5" y="203">Note A.md</text><text x="132.5" y="203">Note B.md</text><text x="207.5" y="203">Note C.md</text><text x="282.5" y="203">Note D.md</text>
+  </g>
+</svg>
+
 典型应用包括：
 
 - 思维导图：围绕问题自由展开，不局限于树状结构。
@@ -135,6 +160,28 @@ Obsidian CLI 需要正在运行的桌面应用及已启用的 CLI。Headless、D
 ## 推荐工作流
 
 以 Markdown 作为知识存储层、Canvas 作为可视化组织层、Bases 作为结构化查询层，利用 ChatGPT 协助研究与整理内容，利用拥有本地文件权限的 Codex 完成批量操作。
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 248" width="100%" role="img" aria-label="ChatGPT 协助研究，Codex 经授权读写 Vault，Vault 包含 Markdown、Canvas 和 Bases" style="display:block;max-width:640px;height:auto;margin:1.5rem auto;font-family:inherit">
+  <g fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.4">
+    <path d="M152 33 H188 M181 29 L188 33 L181 37"/>
+    <path d="M258 58 V80 H170 V100 M166 93 L170 100 L174 93"/>
+    <path d="M170 142 V168 H60 V190 M170 168 V190 M170 168 H280 V190"/>
+  </g>
+  <g fill="currentColor" fill-opacity=".05" stroke="currentColor" stroke-opacity=".35">
+    <rect x="12" y="8" width="140" height="50" rx="6"/><rect x="188" y="8" width="140" height="50" rx="6"/>
+    <rect x="10" y="190" width="100" height="48" rx="5"/><rect x="120" y="190" width="100" height="48" rx="5"/><rect x="230" y="190" width="100" height="48" rx="5"/>
+  </g>
+  <rect x="85" y="100" width="170" height="42" rx="6" fill="#8b5cf6" fill-opacity=".13" stroke="#8b5cf6"/>
+  <g text-anchor="middle" fill="currentColor" font-size="13" font-weight="600">
+    <text x="82" y="28">ChatGPT</text><text x="258" y="28">Codex</text><text x="170" y="125">Obsidian Vault</text>
+    <text x="60" y="209" font-size="12">Markdown</text><text x="170" y="209" font-size="12">Canvas</text><text x="280" y="209" font-size="12">Bases</text>
+  </g>
+  <g text-anchor="middle" fill="currentColor" font-size="10">
+    <text x="82" y="44">研究与内容生成</text><text x="258" y="44">执行与文件管理</text>
+    <text x="170" y="25" font-size="8">内容</text><text x="215" y="75">授权读写</text>
+    <text x="60" y="225">知识存储</text><text x="170" y="225">可视化思考</text><text x="280" y="225">结构化查询</text>
+  </g>
+</svg>
 
 可尝试以下任务：
 
