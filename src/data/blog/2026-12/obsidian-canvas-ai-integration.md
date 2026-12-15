@@ -11,6 +11,10 @@ tags:
 
 Obsidian Canvas 是用于可视化笔记的核心插件。不同于线性文本，它允许在无限二维空间内排列资料、建立连接和组织分组，适合探索问题、整合知识和规划项目。
 
+![Obsidian Canvas 食谱研究示例：通过分组组织笔记、图片和视频](https://obsidian.md/images/canvas/obsidian-canvas-cookies.png)
+
+*图：使用 Canvas 对食谱资料进行分类和比较。来源：[Obsidian 官方 Canvas 页面](https://obsidian.md/canvas)。*
+
 ## 基础操作
 
 在 Settings → Core plugins 中启用 Canvas，通过命令面板执行 Canvas: Create new canvas，或在文件浏览器中右键选择 New canvas。
@@ -29,6 +33,39 @@ Obsidian Canvas 是用于可视化笔记的核心插件。不同于线性文本�
 | 移除卡片 | 右键选择 Remove |
 
 Canvas 支持四类基础节点：
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 244" width="100%" role="img" aria-label="四种节点：文本、文件、网页和分组" style="display:block;max-width:640px;height:auto;margin:1.5rem auto;font-family:inherit">
+  <g>
+    <rect x="20" y="8" width="120" height="78" rx="5" fill="currentColor" fill-opacity=".04" stroke="currentColor" stroke-opacity=".45"/>
+    <rect x="32" y="22" width="63" height="6" rx="2" fill="currentColor" opacity=".8"/>
+    <path d="M32 38 H126 M32 48 H126 M32 58 H126 M32 68 H87" stroke="currentColor" stroke-opacity=".28" stroke-width="3"/>
+    <text x="80" y="106" text-anchor="middle" font-size="12" fill="currentColor">Text · 文本卡片</text>
+  </g>
+  <g transform="translate(180 0)">
+    <rect x="20" y="17" width="120" height="69" rx="5" fill="#8b5cf6" fill-opacity=".08" stroke="#8b5cf6"/>
+    <text x="25" y="11" font-size="9" fill="currentColor">Research.md</text>
+    <rect x="32" y="29" width="60" height="6" rx="2" fill="currentColor" opacity=".8"/>
+    <path d="M32 44 H127 M32 54 H127 M32 64 H127 M32 74 H127" stroke="currentColor" stroke-opacity=".28" stroke-width="3"/>
+    <text x="80" y="106" text-anchor="middle" font-size="12" fill="currentColor">File · 文件卡片</text>
+  </g>
+  <g transform="translate(0 124)">
+    <rect x="20" y="8" width="120" height="78" rx="5" fill="currentColor" fill-opacity=".04" stroke="currentColor" stroke-opacity=".45"/>
+    <path d="M20 25 H140" stroke="currentColor" stroke-opacity=".4"/>
+    <g fill="currentColor" opacity=".55"><circle cx="29" cy="16" r="2"/><circle cx="36" cy="16" r="2"/><circle cx="43" cy="16" r="2"/></g>
+    <rect x="52" y="13" width="78" height="6" rx="2" fill="currentColor" opacity=".2"/>
+    <rect x="30" y="33" width="100" height="24" rx="2" fill="#60a5fa" opacity=".25"/>
+    <rect x="30" y="64" width="65" height="4" rx="1" fill="currentColor" opacity=".5"/>
+    <rect x="30" y="74" width="95" height="3" rx="1" fill="currentColor" opacity=".25"/>
+    <text x="80" y="106" text-anchor="middle" font-size="12" fill="currentColor">Link · 网页卡片</text>
+  </g>
+  <g transform="translate(180 124)">
+    <rect x="10" y="17" width="140" height="69" rx="5" fill="#22c55e" fill-opacity=".06" stroke="#22c55e" stroke-opacity=".8"/>
+    <text x="14" y="11" font-size="10" fill="currentColor">Project A</text>
+    <g fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".4"><rect x="22" y="28" width="52" height="46" rx="3"/><rect x="85" y="28" width="52" height="46" rx="3"/></g>
+    <path d="M29 40 H67 M92 40 H130 M29 50 H59 M92 50 H122" stroke="currentColor" stroke-opacity=".35" stroke-width="3"/>
+    <text x="80" y="106" text-anchor="middle" font-size="12" fill="currentColor">Group · 分组</text>
+  </g>
+</svg>
 
 - **Text**：直接记录 Markdown 文本，无须创建独立笔记。
 - **File**：引用 Vault 中的笔记、图片、PDF 或 Bases 等文件。
