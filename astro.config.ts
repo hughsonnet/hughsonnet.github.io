@@ -15,6 +15,11 @@ import { SITE } from "./src/config";
 export default defineConfig({
   site: SITE.website,
   trailingSlash: "always",
+  redirects: {
+    "/posts/disable-wifi-networkmanager/": "/posts/2026-12/disable-wifi-networkmanager/",
+    "/posts/music-programming-paradigms/": "/posts/2026-12/music-programming-paradigms/",
+    "/posts/samba-apple-smb-compatibility/": "/posts/2026-12/samba-apple-smb-compatibility/",
+  },
   integrations: [
     sitemap({
       filter: page => SITE.showArchives || !page.endsWith("/archives"),
